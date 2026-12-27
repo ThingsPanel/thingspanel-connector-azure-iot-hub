@@ -1,0 +1,38 @@
+{
+  "id": "azure-iot-hub",
+  "version": "0.1.0",
+  "kind": "service",
+  "description": "IoT Hub built-in Event Hubs-compatible device-to-cloud stream",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=azure-iot-hub",
+    "CONNECTOR_INSTANCE_ID=azure-iot-hub-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "azure-iot-hub",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "Azure IoT Hub",
+      "service_type": 2,
+      "description": "IoT Hub built-in Event Hubs-compatible device-to-cloud stream",
+      "config": {
+        "sub_topic_prefix": "plugin/azure-iot-hub/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  },
+  "display_name": "Azure IoT Hub"
+}
